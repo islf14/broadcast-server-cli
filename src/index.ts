@@ -1,4 +1,5 @@
 import { Server } from 'socket.io'
+import 'dotenv/config'
 import type {
   ClientToServerEvents,
   InterServerEvents,
@@ -13,8 +14,8 @@ const io = new Server<
   SocketData
 >()
 
-console.log('Broadcast Server listening')
-
+const port = Number(process.env.PORT) ?? 3000
+console.log(`Broadcast Server listening in port ${port}`)
 let listUsers: string[] = new Array()
 
 io.on('connection', (socket) => {
@@ -72,4 +73,4 @@ io.on('connection', (socket) => {
   //
 })
 
-io.listen(3000)
+io.listen(port)

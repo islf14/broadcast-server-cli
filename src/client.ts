@@ -1,5 +1,6 @@
 import { io, Socket } from 'socket.io-client'
 import repl from 'node:repl'
+import 'dotenv/config'
 import type {
   Auth,
   ClientToServerEvents,
@@ -8,7 +9,7 @@ import type {
 
 const socket: Socket<ServerToClientEvents, ClientToServerEvents> & {
   auth: Auth
-} = io('http://localhost:3000', {
+} = io(`http://localhost:${Number(process.env.PORT) ?? 3000}`, {
   auth: {
     username: ''
   }
