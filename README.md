@@ -23,8 +23,14 @@ npm install
 npm run build
 ```
 
-- To start the project, run in console:
+- To start the server, run in console:
 
 ```bash
 npm run start
+```
+
+- To connect to the server, run in console:
+
+```bash
+npm run connect
 ```
